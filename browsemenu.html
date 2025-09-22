@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Food Delivery – Menu</title>
+<style>
+body{font-family:Arial,sans-serif;margin:0;background:#f6f6f6;}
+header{background:#ff5722;color:#fff;padding:1rem;text-align:center;}
+.menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem;padding:1rem;}
+.item{background:#fff;border-radius:10px;box-shadow:0 0 5px rgba(0,0,0,.1);padding:1rem;text-align:center;}
+.item img{width:100%;height:120px;object-fit:cover;border-radius:10px;}
+.item button{margin-top:.5rem;padding:.5rem 1rem;background:#ff5722;color:#fff;border:none;border-radius:5px;cursor:pointer;}
+.item button:hover{background:#e64a19;}
+.cart-link{display:block;text-align:right;padding:1rem;}
+.cart-link a{color:#ff5722;font-weight:bold;text-decoration:none;}
+</style>
+</head>
+<body>
+<header>
+  <h1>Welcome, <span id="user"></span> – Browse Menu</h1>
+</header>
+<div class="cart-link"><a href="cart.html">Go to Cart 🛒</a></div>
+
+<div class="menu" id="menuList"></div>
+
+<script>
+const menuItems=[
+  {id:1,name:'Margherita Pizza',price:299,img:'https://picsum.photos/200?1'},
+  {id:2,name:'Veg Burger',price:149,img:'https://picsum.photos/200?2'},
+  {id:3,name:'Pasta Alfredo',price:199,img:'https://picsum.photos/200?3'},
+  {id:4,name:'Chocolate Cake',price:99,img:'https://picsum.photos/200?4'}
+];
+
+document.getElementById('user').textContent = localStorage.getItem('username') || 'Guest';
+
+const container=document.getElementById('menuList');
+menuItems.forEach(item=>{
+  const div=document.createElement('div');
+  div.className='item';
+  div.innerHTML=`
+    <img src="${item.img}" alt="${item.name}">
+    <h3>${item.name}</h3>
+    <p>₹${item.price}</p>
+    <button onclick="addToCart(${item.id})">Add to Cart</button>
+  `;
+  container.appendChild(div);
+});
+
+function addToCart(id){
+  let cart=JSON.parse(localStorage.getItem('cart')||'[]');
+  const product=menuItems.find(i=>i.id===id);
+  cart.push(product);
+  localStorage.setItem('cart',JSON.stringify(cart));
+  alert(product.name + " added to cart!");
+}
+</script>
+</body>
+</html>
